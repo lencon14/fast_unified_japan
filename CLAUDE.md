@@ -6,21 +6,15 @@
 
 Workshop `3601932088` を EU5 1.4.9 向けに改訂した mod。
 
-- 本体: `in_game/common/generic_actions/fuj_annex_all_daimyo.txt`
+- 本体: `in_game/common/generic_actions/` の `fuj_annex_all_daimyo.txt` と `fuj_start_sengoku.txt`
 - 翻訳: `main_menu/localization/<11言語>/`
 - ゲームへは `~/Documents/Paradox Interactive/Europa Universalis V/mod/fast_unified_japan`（このrepoへのリンク）
 
-## 決定済みの仕様（変える時は user に確認）
+- Workshop 公開: `sh tools/build-release.sh` が作る `../_release/fast_unified_japan` だけを上げる（repo 直下は上げない）。説明文と画像は `workshop/`。版表記 `1.4`、対応 `1.4.*`
 
-| 実行者 | 氏族・足利の扱い | 朝廷の扱い |
-|---|---|---|
-| 皇室 | 併合 | もう一方を併合 |
-| それ以外 | 併合 | 支持する朝廷（なければ北朝）を残し、御所を壊して幕府から外す。他方は併合 |
+## 決定済みの仕様
 
-- 併合される国の生存キャラクターは実行者へ移す。**身分は変えない**
-- 建物はゲーム側の併合処理に任せる（mod が壊すのは残す朝廷の御所だけ）
-- AI は使わない。国ごとの併合イベントは出さない
-- 方針: ゲーム本来の扱いに沿う（バニラの処理を根拠にする）
+**変更や実装の前に `docs/spec.md` を全部読む**（変える時は user に確認）。要点: 方針はゲーム本来の扱いに沿う。UI はゲームや他の mod に影響しない範囲（`.gui` なし）。併合される国の生存キャラクターは身分を変えず実行者へ移す。建物は原則ゲームの併合処理に任せる。AI は使わない。
 
 ## 作業ルール
 

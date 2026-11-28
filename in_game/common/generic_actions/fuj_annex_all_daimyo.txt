@@ -40,9 +40,40 @@ annex_all_daimyo = {
 				}
 				change_country_type = location
 				every_owned_foreign_building_location = {
+					# As vanilla does when a clan becomes landed, the actor's own Yamashiro becomes
+					# a Stockade. Check while it is still a foreign building.
+					if = {
+						limit = {
+							any_foreign_buildings_in_location = {
+								owner ?= scope:actor
+								building_type = building_type:yamashiro
+							}
+						}
+						set_variable = fuj_own_yamashiro
+					}
 					change_location_owner = scope:actor
 					add_core = scope:actor
 					change_integration_level = core
+					if = {
+						limit = { has_variable = fuj_own_yamashiro }
+						remove_variable = fuj_own_yamashiro
+						if = {
+							limit = {
+								NOR = {
+									has_building = building_type:stockade
+									has_building = building_type:castle
+								}
+							}
+							change_building_level_in_location = {
+								building = building_type:stockade
+								value = 1
+							}
+						}
+					}
+					else = {
+						# Not defended by the actor before: defensive buildings here count as acquired.
+						set_variable = fuj_acquired
+					}
 				}
 			}
 		}
@@ -106,6 +137,22 @@ annex_all_daimyo = {
 			}
 		}
 
+		# Mark the locations about to be annexed, so that only their defensive buildings
+		# are offered for removal afterwards.
+		hidden_effect = {
+			international_organization:japanese_shogunate = {
+				every_international_organization_member = {
+					limit = {
+						NOT = { this = scope:actor }
+						NOT = { has_variable = fuj_keep_court }
+					}
+					every_owned_location = {
+						set_variable = fuj_acquired
+					}
+				}
+			}
+		}
+
 		# Annex every other member except a court that is being kept.
 		international_organization:japanese_shogunate = {
 			every_international_organization_member = {
@@ -145,6 +192,20 @@ annex_all_daimyo = {
 			}
 		}
 
+		# While the Sengoku Jidai is active, a non-imperial actor leads the shogunate so that
+		# the vanilla ending of the situation forms Japan for it. Courts cannot lead.
+		if = {
+			limit = {
+				is_situation_active = situation:sengoku
+				scope:actor = {
+					NOT = { has_reform = government_reform:japanese_imperial_family }
+				}
+			}
+			international_organization:japanese_shogunate = {
+				set_leader_country = scope:actor
+			}
+		}
+
 		scope:actor = {
 			# Remove the shogunate reform and raise the country to empire rank.
 			if = {
@@ -152,25 +213,75 @@ annex_all_daimyo = {
 				remove_reform = government_reform:shogunate
 			}
 			set_country_rank = country_rank:rank_empire
-			# An imperial court also takes the name and adjective of Japan.
+			# Skipped when ending an active Sengoku Jidai will form Japan for the actor as leader.
 			if = {
 				limit = {
-					OR = {
-						tag = YMT
-						tag = STC
-						tag = NTC
+					NOT = {
+						AND = {
+							is_situation_active = situation:sengoku
+							is_leader_of_international_organization = international_organization:japanese_shogunate
+						}
 					}
 				}
-				change_country_name = JAP
-				change_country_adjective = JAP_ADJ
+				# An imperial court also takes the name and adjective of Japan.
+				if = {
+					limit = {
+						OR = {
+							tag = YMT
+							tag = STC
+							tag = NTC
+						}
+					}
+					change_country_name = JAP
+					change_country_adjective = JAP_ADJ
+				}
+				# Take the Japan tag unless a JAP country still exists (including the actor itself).
+				if = {
+					limit = { NOT = { country_exists = c:JAP } }
+					form_country = formable_country:JAP_f
+				}
 			}
-			# Take the Japan tag unless a JAP country still exists (including the actor itself).
+		}
+
+		if = {
+			limit = { is_situation_active = situation:sengoku }
+			# Without a leader, the vanilla ending would turn to the recorded strongest daimyo,
+			# which has just been annexed.
 			if = {
-				limit = { NOT = { country_exists = c:JAP } }
-				form_country = formable_country:JAP_f
+				limit = {
+					international_organization:japanese_shogunate = {
+						international_organization_has_leader = no
+					}
+				}
+				situation:sengoku = { remove_variable = sengoku_threatening_daimyo }
 			}
-			# "End of the Sengoku Jidai" event; it dissolves the shogunate when the actor is the only member.
-			trigger_event_non_silently = sengoku.2
+			# The vanilla ending sends the "End of the Sengoku Jidai" event to every member.
+			# Its condition (fewer than two members) also holds when a court was kept and removed.
+			end_situation = {
+				situation = situation:sengoku
+				outcome = "sengoku_sole_clan_remains"
+			}
+		}
+		else = {
+			scope:actor = {
+				# "End of the Sengoku Jidai" event; it dissolves the shogunate when the actor is the only member.
+				trigger_event_non_silently = sengoku.2
+			}
+		}
+
+		# Offer what to do with acquired defensive buildings; clear the marks if there are none.
+		hidden_effect = {
+			scope:actor = {
+				if = {
+					limit = {
+						any_owned_location = { fuj_is_acquired_defended_location = yes }
+					}
+					trigger_event_non_silently = fuj_forts.1
+				}
+				else = {
+					fuj_clear_acquired_marks = yes
+				}
+			}
 		}
 	}
 }

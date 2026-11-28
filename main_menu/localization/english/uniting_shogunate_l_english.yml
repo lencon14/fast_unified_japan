@@ -1,3 +1,10 @@
 ﻿l_english:
  annex_all_daimyo: "Annex all Daimyō"
  annex_all_daimyo_desc: "Forcibly annex all Daimyō and dissolve the Japanese Shogunate. The living characters of annexed countries join us.\n\nIf we are not the Japanese Imperial Family, one Imperial Court remains (the one we support, otherwise Jimyōin), but its Gosho is demolished. If we are, the other court is annexed too."
+ fuj_start_sengoku: "Bring about the Sengoku Jidai"
+ fuj_start_sengoku_desc: "The Sengoku Jidai situation becomes active immediately. From then on, it proceeds like a regular Sengoku Jidai."
+ fuj_forts.1.title: "Defensive Buildings of the Annexed Lands"
+ fuj_forts.1.desc: "The annexation brought us new lands, along with their Defensive Buildings. What shall we do with them? Defensive Buildings in lands we already owned are not affected."
+ fuj_forts.1.a: "Keep them all."
+ fuj_forts.1.b: "Keep only the coastal ones."
+ fuj_forts.1.c: "Tear them all down."

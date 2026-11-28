@@ -1,3 +1,10 @@
 ﻿l_german:
  annex_all_daimyo: "Alle Daimios annektieren"
  annex_all_daimyo_desc: "Alle Daimios gewaltsam annektieren und das Japanische Shogunat auflösen. Die lebenden Charaktere der annektierten Länder schließen sich uns an.\n\nSind wir nicht die Japanische Kaiserfamilie, bleibt ein Kaiserhof bestehen (der von uns unterstützte, sonst Jimyōin), doch sein Gosho wird geschleift. Andernfalls wird auch der andere Hof annektiert."
+ fuj_start_sengoku: "Sengoku Jidai herbeiführen"
+ fuj_start_sengoku_desc: "Die Situation Sengoku Jidai wird sofort aktiv. Danach verläuft es wie ein gewöhnlicher Sengoku Jidai."
+ fuj_forts.1.title: "Verteidigungsgebäude der annektierten Lande"
+ fuj_forts.1.desc: "Durch die Annexion haben wir neue Lande samt ihren Verteidigungsgebäuden erhalten. Was soll mit ihnen geschehen? Verteidigungsgebäude in Landen, die uns schon gehörten, bleiben unberührt."
+ fuj_forts.1.a: "Alle behalten."
+ fuj_forts.1.b: "Nur die an der Küste behalten."
+ fuj_forts.1.c: "Alle abreißen."

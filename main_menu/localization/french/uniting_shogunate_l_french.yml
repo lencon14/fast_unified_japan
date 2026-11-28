@@ -1,3 +1,10 @@
 ﻿l_french:
  annex_all_daimyo: "Annexer tous les daimyōs"
  annex_all_daimyo_desc: "Annexer de force tous les daimyōs et dissoudre le Shogunat japonais. Les personnages vivants des pays annexés nous rejoignent.\n\nSi nous ne sommes pas la Famille impériale japonaise, une cour impériale subsiste (celle que nous soutenons, sinon Jimyōin-tō), mais son Gosho est démoli. Dans le cas contraire, l'autre cour est elle aussi annexée."
+ fuj_start_sengoku: "Déclencher l'Époque Sengoku"
+ fuj_start_sengoku_desc: "La conjoncture Époque Sengoku devient active immédiatement. Elle se déroule ensuite comme une Époque Sengoku ordinaire."
+ fuj_forts.1.title: "Bâtiments défensifs des terres annexées"
+ fuj_forts.1.desc: "L'annexion nous a apporté de nouvelles terres et leurs bâtiments défensifs. Qu'en faire ? Les bâtiments défensifs des terres que nous possédions déjà ne sont pas concernés."
+ fuj_forts.1.a: "Les garder tous."
+ fuj_forts.1.b: "Ne garder que ceux de la côte."
+ fuj_forts.1.c: "Les démolir tous."

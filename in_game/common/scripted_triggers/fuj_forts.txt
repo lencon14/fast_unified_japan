@@ -1,0 +1,22 @@
+﻿# Building scope. The vanilla fortification line, city walls and coastal defences.
+# Unique monuments are deliberately not listed.
+fuj_is_defensive_building = {
+	OR = {
+		building_type = building_type:stockade
+		building_type = building_type:castle
+		building_type = building_type:bastion
+		building_type = building_type:star_fort
+		building_type = building_type:fortress
+		building_type = building_type:city_walls
+		building_type = building_type:coastal_fort
+		building_type = building_type:naval_battery
+	}
+}
+
+# Location scope. A country took this location through the annex action and it has defensive buildings.
+fuj_is_acquired_defended_location = {
+	has_variable = fuj_acquired
+	any_buildings_in_location = {
+		fuj_is_defensive_building = yes
+	}
+}

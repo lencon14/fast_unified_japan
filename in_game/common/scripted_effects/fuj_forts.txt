@@ -1,0 +1,7 @@
+﻿# Country scope. Removes the temporary "acquired through the annex action" marks.
+fuj_clear_acquired_marks = {
+	every_owned_location = {
+		limit = { has_variable = fuj_acquired }
+		remove_variable = fuj_acquired
+	}
+}

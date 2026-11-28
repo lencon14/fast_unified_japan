@@ -1,0 +1,52 @@
+﻿namespace = fuj_forts
+
+# Asks what to do with defensive buildings gained through the annex action.
+# Locations the country already owned are never marked, so they are never touched.
+fuj_forts.1 = {
+	type = country_event
+	title = fuj_forts.1.title
+	desc = fuj_forts.1.desc
+	image = "gfx/interface/illustrations/situation/sengoku.dds"
+	outcome = neutral
+
+	# Keep everything.
+	option = {
+		name = fuj_forts.1.a
+		hidden_effect = {
+			fuj_clear_acquired_marks = yes
+		}
+	}
+
+	# Keep only the coastal ones.
+	option = {
+		name = fuj_forts.1.b
+		hidden_effect = {
+			every_owned_location = {
+				limit = {
+					has_variable = fuj_acquired
+					is_coastal = no
+				}
+				every_buildings_in_location = {
+					limit = { fuj_is_defensive_building = yes }
+					location = { destroy_building = prev }
+				}
+			}
+			fuj_clear_acquired_marks = yes
+		}
+	}
+
+	# Remove all of them.
+	option = {
+		name = fuj_forts.1.c
+		hidden_effect = {
+			every_owned_location = {
+				limit = { has_variable = fuj_acquired }
+				every_buildings_in_location = {
+					limit = { fuj_is_defensive_building = yes }
+					location = { destroy_building = prev }
+				}
+			}
+			fuj_clear_acquired_marks = yes
+		}
+	}
+}

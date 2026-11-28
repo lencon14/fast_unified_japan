@@ -1,10 +1,13 @@
 {
-  "name" : "fast unified Japan (1.4)",
-  "id" : "fast_unified_japan_local",
-  "version" : "1.1.0",
+  "name" : "Fast Unified Japan & Sengoku Jidai",
+  "id" : "fast_unified_japan_sengoku",
+  "version" : "1.4",
   "supported_game_version" : "1.4.*",
-  "short_description" : "Adds an action that lets a shogunate member annex all daimyo.",
-  "tags" : [],
+  "short_description" : "Japanese Shogunate actions: annex all Daimyo, or start the Sengoku Jidai at once. For EU5 1.4.",
+  "tags" : [
+    "Alternative History",
+    "International Organizations"
+  ],
   "relationships" : [],
   "game_custom_data" : {
     "multiplayer_synchronized" : true

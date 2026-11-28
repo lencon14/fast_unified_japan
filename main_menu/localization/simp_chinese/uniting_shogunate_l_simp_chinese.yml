@@ -1,3 +1,10 @@
 ﻿l_simp_chinese:
  annex_all_daimyo: "吞并所有大名"
  annex_all_daimyo_desc: "强制吞并所有大名，并解散日本幕府。被吞并国家的在世角色将加入我国。\n\n若我国不是日本皇室，将保留一个朝廷（我国支持的朝廷，若无支持对象则为持明院），但其御所会被拆毁。若我国是日本皇室，另一方朝廷也会被吞并。"
+ fuj_start_sengoku: "开启战国时代"
+ fuj_start_sengoku_desc: "局势“战国时代”立即开始生效。此后的进程与通常的战国时代相同。"
+ fuj_forts.1.title: "吞并土地上的防御建筑"
+ fuj_forts.1.desc: "吞并让我们获得了新的土地及其防御建筑。该如何处置？吞并之前就属于我国的土地上的防御建筑不受影响。"
+ fuj_forts.1.a: "全部保留。"
+ fuj_forts.1.b: "只保留沿海的。"
+ fuj_forts.1.c: "全部拆除。"

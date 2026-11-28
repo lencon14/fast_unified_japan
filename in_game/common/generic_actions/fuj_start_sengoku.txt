@@ -1,0 +1,43 @@
+﻿# Starts the vanilla Sengoku Jidai on demand. Everything after the start is vanilla.
+fuj_start_sengoku = {
+	type = internationalorganization
+
+	# The AI never uses this action.
+	ai_tick = never
+	automation_tick = never
+
+	# No dedicated notification messages are defined for this action.
+	show_message = no
+	show_message_to_target = no
+
+	# Visible to any member of an existing Japanese shogunate, imperial courts included.
+	potential = {
+		exists = international_organization:japanese_shogunate
+		scope:actor = {
+			is_member_of_international_organization = international_organization:japanese_shogunate
+		}
+	}
+
+	# Disabled while the situation is active and after it has ended.
+	allow = {
+		NOT = { is_situation_active = situation:sengoku }
+		situation:sengoku = { situation_has_ended = no }
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:japanese_shogunate
+		}
+	}
+
+	effect = {
+		activate_situation = situation:sengoku
+	}
+}
