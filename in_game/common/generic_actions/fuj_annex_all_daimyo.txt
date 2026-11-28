@@ -1,0 +1,176 @@
+﻿# Adds a single action; no vanilla file is overwritten.
+annex_all_daimyo = {
+	type = internationalorganization
+
+	# The AI never uses this action.
+	ai_tick = never
+	automation_tick = never
+
+	# No dedicated notification messages are defined for this action.
+	show_message = no
+	show_message_to_target = no
+
+	# Visible to any member of an existing Japanese shogunate.
+	potential = {
+		exists = international_organization:japanese_shogunate
+		scope:actor = {
+			is_member_of_international_organization = international_organization:japanese_shogunate
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = international_organization
+		source = actor
+		target_flag = recipient
+		name = "choose_international_organization"
+		column = {
+			data = name
+		}
+		visible = {
+			international_organization_type = international_organization_type:japanese_shogunate
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			# A building-based actor becomes a landed country and takes every location where it has buildings.
+			if = {
+				limit = {
+					country_type = building
+				}
+				change_country_type = location
+				every_owned_foreign_building_location = {
+					change_location_owner = scope:actor
+					add_core = scope:actor
+					change_integration_level = core
+				}
+			}
+		}
+
+		# A non-imperial actor leaves one imperial court standing, as in a normal unification:
+		# the court the actor supports, otherwise the Northern Court.
+		if = {
+			limit = {
+				scope:actor = {
+					NOT = { has_reform = government_reform:japanese_imperial_family }
+				}
+			}
+			international_organization:japanese_shogunate = {
+				ordered_international_organization_member = {
+					limit = {
+						NOT = { this = scope:actor }
+						has_reform = government_reform:japanese_imperial_family
+					}
+					order_by = {
+						value = 0
+						if = {
+							limit = {
+								has_variable = supports_southern_court
+								scope:actor = { has_variable = supports_southern_court }
+							}
+							add = 2
+						}
+						if = {
+							limit = { has_variable = supports_northern_court }
+							add = 1
+						}
+					}
+					# No error log when there is no imperial court at all.
+					check_range_bounds = no
+					set_variable = fuj_keep_court
+				}
+			}
+		}
+
+		# Move living characters to the actor before annexing, otherwise they are lost.
+		# No estate is changed here: nobles, clergy and burghers keep theirs. Observed in 1.4.9,
+		# the game itself moves most former crown estate members to the nobility.
+		# A kept court keeps its own characters.
+		# All characters are collected first so that none is skipped while moving.
+		hidden_effect = {
+			international_organization:japanese_shogunate = {
+				every_international_organization_member = {
+					limit = {
+						NOT = { this = scope:actor }
+						NOT = { has_variable = fuj_keep_court }
+					}
+					every_character = {
+						limit = { is_alive = yes }
+						add_to_list = fuj_characters
+					}
+				}
+			}
+			every_in_list = {
+				list = fuj_characters
+				move_country = scope:actor
+			}
+		}
+
+		# Annex every other member except a court that is being kept.
+		international_organization:japanese_shogunate = {
+			every_international_organization_member = {
+				limit = {
+					NOT = { this = scope:actor }
+					NOT = { has_variable = fuj_keep_court }
+				}
+				# Suppresses the per-country annexation event (diplomatic_annex.1).
+				set_variable = no_annex_event_trigger
+				scope:actor = {
+					annex_country = {
+						country = prev
+						reason = Diplomatic
+					}
+				}
+			}
+		}
+
+		# The kept court loses its Imperial Palace (as in vanilla sengoku.2) and leaves the
+		# shogunate, so that the actor is the only member and sengoku.2 can dissolve it.
+		international_organization:japanese_shogunate = {
+			every_international_organization_member = {
+				limit = { has_variable = fuj_keep_court }
+				add_to_list = fuj_kept_courts
+			}
+		}
+		every_in_list = {
+			list = fuj_kept_courts
+			save_scope_as = fuj_court
+			every_owned_foreign_building = {
+				limit = { building_type = building_type:gosho }
+				location = { destroy_building = prev }
+			}
+			remove_variable = fuj_keep_court
+			international_organization:japanese_shogunate = {
+				remove_country_from_international_organization = scope:fuj_court
+			}
+		}
+
+		scope:actor = {
+			# Remove the shogunate reform and raise the country to empire rank.
+			if = {
+				limit = { has_reform = government_reform:shogunate }
+				remove_reform = government_reform:shogunate
+			}
+			set_country_rank = country_rank:rank_empire
+			# An imperial court also takes the name and adjective of Japan.
+			if = {
+				limit = {
+					OR = {
+						tag = YMT
+						tag = STC
+						tag = NTC
+					}
+				}
+				change_country_name = JAP
+				change_country_adjective = JAP_ADJ
+			}
+			# Take the Japan tag unless a JAP country still exists (including the actor itself).
+			if = {
+				limit = { NOT = { country_exists = c:JAP } }
+				form_country = formable_country:JAP_f
+			}
+			# "End of the Sengoku Jidai" event; it dissolves the shogunate when the actor is the only member.
+			trigger_event_non_silently = sengoku.2
+		}
+	}
+}
