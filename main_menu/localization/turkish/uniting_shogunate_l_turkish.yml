@@ -1,6 +1,7 @@
 ﻿l_turkish:
  annex_all_daimyo: "Tüm daimyōları ilhak et"
- annex_all_daimyo_desc: "Tüm daimyōları zorla ilhak et ve Japon Şogunluğu'nu feshet. İlhak edilen ülkelerin hayattaki karakterleri bize katılır.\n\nJapon İmparatorluk Ailesi değilsek bir İmparatorluk Sarayı varlığını sürdürür (desteklediğimiz saray, yoksa Jimyōin), ancak Gosho'su yıkılır. Japon İmparatorluk Ailesi isek diğer saray da ilhak edilir."
+ annex_all_daimyo_desc: "Tüm daimyōları zorla ilhak et ve Japon Şogunluğu'nu feshet. İlhak edilen ülkelerin hayattaki karakterleri bize katılır.\n\nJapon İmparatorluk Ailesi değilsek bir İmparatorluk Sarayı varlığını sürdürür (desteklediğimiz saray, yoksa Jimyōin), ancak Gosho'su yıkılır. Japon İmparatorluk Ailesi isek diğer saray da ilhak edilir.\n\n$nanbokuchou$ sürerken önce bitiş olayı gerçekleşir. Seçeneği seçip zamanın ilerlemesine izin verince birleşme tamamlanır."
+ fuj_unification_in_progress_tt: "Devam eden bir birleşme yok"
  fuj_start_sengoku: "Sengoku Dönemi'ni başlat"
  fuj_start_sengoku_desc: "Sengoku Dönemi durumu hemen aktif olur. Sonrasında olağan bir Sengoku Dönemi gibi ilerler."
  fuj_forts.1.title: "İlhak edilen toprakların Savunma Yapıları"

@@ -1,6 +1,7 @@
 ﻿l_german:
  annex_all_daimyo: "Alle Daimios annektieren"
- annex_all_daimyo_desc: "Alle Daimios gewaltsam annektieren und das Japanische Shogunat auflösen. Die lebenden Charaktere der annektierten Länder schließen sich uns an.\n\nSind wir nicht die Japanische Kaiserfamilie, bleibt ein Kaiserhof bestehen (der von uns unterstützte, sonst Jimyōin), doch sein Gosho wird geschleift. Andernfalls wird auch der andere Hof annektiert."
+ annex_all_daimyo_desc: "Alle Daimios gewaltsam annektieren und das Japanische Shogunat auflösen. Die lebenden Charaktere der annektierten Länder schließen sich uns an.\n\nSind wir nicht die Japanische Kaiserfamilie, bleibt ein Kaiserhof bestehen (der von uns unterstützte, sonst Jimyōin), doch sein Gosho wird geschleift. Andernfalls wird auch der andere Hof annektiert.\n\nWährend $nanbokuchou$ kommt zuerst das Ereignis zu dessen Ende. Wähle dort die Option und lass Zeit vergehen, um die Einigung abzuschließen."
+ fuj_unification_in_progress_tt: "Es läuft noch keine Einigung"
  fuj_start_sengoku: "Die Sengoku Jidai herbeiführen"
  fuj_start_sengoku_desc: "Die Situation Sengoku Jidai wird sofort aktiv. Danach verläuft sie wie eine gewöhnliche Sengoku Jidai."
  fuj_forts.1.title: "Verteidigungsgebäude der annektierten Lande"

@@ -1,0 +1,24 @@
+﻿# Country scope: the unifying country. True once the vanilla Nanbokucho ending has been resolved,
+# or when there is nothing left to wait for.
+fuj_nanbokuchou_ending_resolved = {
+	trigger_if = {
+		limit = { has_reform = government_reform:japanese_imperial_family }
+		# The winning court becomes Yamato when its option is chosen.
+		tag = YMT
+	}
+	trigger_else_if = {
+		limit = { has_variable = fuj_waiting_court }
+		OR = {
+			# The surviving court has become Yamato, or no longer exists.
+			NOT = { var:fuj_waiting_court ?= { NOT = { tag = YMT } } }
+			# Do not wait forever for the AI.
+			AND = {
+				has_variable = fuj_wait_days
+				var:fuj_wait_days >= 30
+			}
+		}
+	}
+	trigger_else = {
+		always = yes
+	}
+}

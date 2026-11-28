@@ -1,0 +1,45 @@
+﻿namespace = fuj_unify
+
+# Checks once a day whether the Nanbokucho ending has been resolved, then finishes the unification.
+fuj_unify.1 = {
+	type = country_event
+	hidden = yes
+	# Never shown; the game logs an error for an event without a title.
+	title = fuj_forts.1.title
+
+	immediate = {
+		if = {
+			limit = { fuj_nanbokuchou_ending_resolved = yes }
+			fuj_finish_unification = yes
+		}
+		else = {
+			if = {
+				limit = { has_variable = fuj_wait_days }
+				change_variable = {
+					name = fuj_wait_days
+					add = 1
+				}
+			}
+			else = {
+				set_variable = {
+					name = fuj_wait_days
+					value = 1
+				}
+			}
+			trigger_event_non_silently = { id = fuj_unify.1 days = 1 }
+		}
+	}
+}
+
+# Sends the vanilla "End of the Sengoku Jidai" event; it dissolves the shogunate when the actor
+# is the only member. Triggering it directly from the action makes the tooltip preview its
+# options, which logs errors while exactly two members are left.
+fuj_unify.2 = {
+	type = country_event
+	hidden = yes
+	title = fuj_forts.1.title
+
+	immediate = {
+		trigger_event_non_silently = sengoku.2
+	}
+}

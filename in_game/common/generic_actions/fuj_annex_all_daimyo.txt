@@ -18,6 +18,18 @@ annex_all_daimyo = {
 		}
 	}
 
+	# Disabled while an earlier use is still waiting for the Nanbokucho ending to be resolved.
+	allow = {
+		custom_tooltip = {
+			text = fuj_unification_in_progress_tt
+			NOT = {
+				international_organization:japanese_shogunate = {
+					any_international_organization_member = { has_variable = fuj_unifying }
+				}
+			}
+		}
+	}
+
 	select_trigger = {
 		looking_for_a = international_organization
 		source = actor
@@ -171,117 +183,66 @@ annex_all_daimyo = {
 			}
 		}
 
-		# The kept court loses its Imperial Palace (as in vanilla sengoku.2) and leaves the
-		# shogunate, so that the actor is the only member and sengoku.2 can dissolve it.
-		international_organization:japanese_shogunate = {
-			every_international_organization_member = {
-				limit = { has_variable = fuj_keep_court }
-				add_to_list = fuj_kept_courts
-			}
-		}
-		every_in_list = {
-			list = fuj_kept_courts
-			save_scope_as = fuj_court
-			every_owned_foreign_building = {
-				limit = { building_type = building_type:gosho }
-				location = { destroy_building = prev }
-			}
-			remove_variable = fuj_keep_court
-			international_organization:japanese_shogunate = {
-				remove_country_from_international_organization = scope:fuj_court
-			}
-		}
-
-		# While the Sengoku Jidai is active, a non-imperial actor leads the shogunate so that
-		# the vanilla ending of the situation forms Japan for it. Courts cannot lead.
+		# Vanilla never dissolves the shogunate during the Nanbokucho, and its ending cannot run
+		# afterwards. While it is active, end it first, wait for the player to resolve the vanilla
+		# ending, and finish the unification from fuj_unify.1.
 		if = {
 			limit = {
-				is_situation_active = situation:sengoku
-				scope:actor = {
-					NOT = { has_reform = government_reform:japanese_imperial_family }
-				}
-			}
-			international_organization:japanese_shogunate = {
-				set_leader_country = scope:actor
-			}
-		}
-
-		scope:actor = {
-			# Remove the shogunate reform and raise the country to empire rank.
-			if = {
-				limit = { has_reform = government_reform:shogunate }
-				remove_reform = government_reform:shogunate
-			}
-			set_country_rank = country_rank:rank_empire
-			# Skipped when ending an active Sengoku Jidai will form Japan for the actor as leader.
-			if = {
-				limit = {
-					NOT = {
-						AND = {
-							is_situation_active = situation:sengoku
-							is_leader_of_international_organization = international_organization:japanese_shogunate
-						}
+				is_situation_active = situation:nanbokuchou
+				OR = {
+					scope:actor = { has_reform = government_reform:japanese_imperial_family }
+					international_organization:japanese_shogunate = {
+						any_international_organization_member = { has_variable = fuj_keep_court }
 					}
 				}
-				# An imperial court also takes the name and adjective of Japan.
+			}
+			scope:actor = { set_variable = fuj_unifying }
+			fuj_end_nanbokuchou = yes
+			# The kept court leaves at once and the actor remembers it. With only the actor and a court
+			# as members, vanilla would end the Sengoku Jidai and send its event to the court as well.
+			international_organization:japanese_shogunate = {
+				every_international_organization_member = {
+					limit = { has_variable = fuj_keep_court }
+					add_to_list = fuj_leaving_courts
+				}
+			}
+			every_in_list = {
+				list = fuj_leaving_courts
+				save_scope_as = fuj_court
+				scope:actor = {
+					set_variable = {
+						name = fuj_waiting_court
+						value = scope:fuj_court
+					}
+				}
+				remove_variable = fuj_keep_court
+				international_organization:japanese_shogunate = {
+					remove_country_from_international_organization = scope:fuj_court
+				}
+			}
+			# Should the Sengoku Jidai end by itself while waiting, it must form Japan for a
+			# non-imperial actor and must not turn to an annexed daimyo.
+			if = {
+				limit = { is_situation_active = situation:sengoku }
+				scope:actor = { set_variable = fuj_sengoku_was_active }
 				if = {
 					limit = {
-						OR = {
-							tag = YMT
-							tag = STC
-							tag = NTC
-						}
+						scope:actor = { NOT = { has_reform = government_reform:japanese_imperial_family } }
 					}
-					change_country_name = JAP
-					change_country_adjective = JAP_ADJ
-				}
-				# Take the Japan tag unless a JAP country still exists (including the actor itself).
-				if = {
-					limit = { NOT = { country_exists = c:JAP } }
-					form_country = formable_country:JAP_f
-				}
-			}
-		}
-
-		if = {
-			limit = { is_situation_active = situation:sengoku }
-			# Without a leader, the vanilla ending would turn to the recorded strongest daimyo,
-			# which has just been annexed.
-			if = {
-				limit = {
 					international_organization:japanese_shogunate = {
-						international_organization_has_leader = no
+						set_leader_country = scope:actor
 					}
 				}
-				situation:sengoku = { remove_variable = sengoku_threatening_daimyo }
+				else = {
+					situation:sengoku = { remove_variable = sengoku_threatening_daimyo }
+				}
 			}
-			# The vanilla ending sends the "End of the Sengoku Jidai" event to every member.
-			# Its condition (fewer than two members) also holds when a court was kept and removed.
-			end_situation = {
-				situation = situation:sengoku
-				outcome = "sengoku_sole_clan_remains"
+			scope:actor = {
+				trigger_event_non_silently = { id = fuj_unify.1 days = 1 }
 			}
 		}
 		else = {
-			scope:actor = {
-				# "End of the Sengoku Jidai" event; it dissolves the shogunate when the actor is the only member.
-				trigger_event_non_silently = sengoku.2
-			}
-		}
-
-		# Offer what to do with acquired defensive buildings; clear the marks if there are none.
-		hidden_effect = {
-			scope:actor = {
-				if = {
-					limit = {
-						any_owned_location = { fuj_is_acquired_defended_location = yes }
-					}
-					trigger_event_non_silently = fuj_forts.1
-				}
-				else = {
-					fuj_clear_acquired_marks = yes
-				}
-			}
+			scope:actor = { fuj_finish_unification = yes }
 		}
 	}
 }

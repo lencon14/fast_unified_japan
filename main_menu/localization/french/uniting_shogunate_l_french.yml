@@ -1,6 +1,7 @@
 ﻿l_french:
  annex_all_daimyo: "Annexer tous les daimyōs"
- annex_all_daimyo_desc: "Annexer de force tous les daimyōs et dissoudre le Shogunat japonais. Les personnages vivants des pays annexés nous rejoignent.\n\nSi nous ne sommes pas la Famille impériale japonaise, une cour impériale subsiste (celle que nous soutenons, sinon Jimyōin-tō), mais son Gosho est démoli. Dans le cas contraire, l'autre cour est elle aussi annexée."
+ annex_all_daimyo_desc: "Annexer de force tous les daimyōs et dissoudre le Shogunat japonais. Les personnages vivants des pays annexés nous rejoignent.\n\nSi nous ne sommes pas la Famille impériale japonaise, une cour impériale subsiste (celle que nous soutenons, sinon Jimyōin-tō), mais son Gosho est démoli. Dans le cas contraire, l'autre cour est elle aussi annexée.\n\nPendant $nanbokuchou$, son évènement de fin survient d'abord. Choisissez son option et laissez le temps passer pour achever l'unification."
+ fuj_unification_in_progress_tt: "Aucune unification n'est déjà en cours"
  fuj_start_sengoku: "Déclencher l'Époque Sengoku"
  fuj_start_sengoku_desc: "La conjoncture Époque Sengoku devient active immédiatement. Elle se déroule ensuite comme une Époque Sengoku ordinaire."
  fuj_forts.1.title: "Bâtiments défensifs des terres annexées"

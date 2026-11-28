@@ -1,6 +1,7 @@
 ﻿l_spanish:
  annex_all_daimyo: "Anexar a todos los daimio"
- annex_all_daimyo_desc: "Anexa por la fuerza a todos los daimio y disuelve el Sogunato japonés. Los personajes vivos de los países anexados se unen a nosotros.\n\nSi no somos la Familia imperial de Japón, permanece una corte imperial (la que apoyamos o, en su defecto, Jimyōin), pero su Gosho es demolido. Si lo somos, la otra corte también es anexada."
+ annex_all_daimyo_desc: "Anexa por la fuerza a todos los daimio y disuelve el Sogunato japonés. Los personajes vivos de los países anexados se unen a nosotros.\n\nSi no somos la Familia imperial de Japón, permanece una corte imperial (la que apoyamos o, en su defecto, Jimyōin), pero su Gosho es demolido. Si lo somos, la otra corte también es anexada.\n\nDurante $nanbokuchou$, primero se produce su evento final. Elige su opción y deja pasar el tiempo para completar la unificación."
+ fuj_unification_in_progress_tt: "No hay ninguna unificación en curso"
  fuj_start_sengoku: "Provocar la Sengoku Jidai"
  fuj_start_sengoku_desc: "La situación Sengoku Jidai se activa de inmediato. A partir de entonces transcurre como una Sengoku Jidai normal."
  fuj_forts.1.title: "Edificios defensivos de las tierras anexadas"

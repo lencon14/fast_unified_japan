@@ -1,6 +1,7 @@
 ﻿l_polish:
  annex_all_daimyo: "Anektuj wszystkich daimyo"
- annex_all_daimyo_desc: "Przymusowo anektuj wszystkich daimyo i rozwiąż Siogunat japoński. Żyjące postacie z zaanektowanych krajów dołączają do nas.\n\nJeśli nie jesteśmy Japońską rodziną cesarską, pozostaje jeden dwór cesarski (ten, który popieramy, a w przeciwnym razie Jimyōin), lecz jego Gosho zostaje zburzone. Jeśli nią jesteśmy, drugi dwór również zostaje zaanektowany."
+ annex_all_daimyo_desc: "Przymusowo anektuj wszystkich daimyo i rozwiąż Siogunat japoński. Żyjące postacie z zaanektowanych krajów dołączają do nas.\n\nJeśli nie jesteśmy Japońską rodziną cesarską, pozostaje jeden dwór cesarski (ten, który popieramy, a w przeciwnym razie Jimyōin), lecz jego Gosho zostaje zburzone. Jeśli nią jesteśmy, drugi dwór również zostaje zaanektowany.\n\nGdy trwa $nanbokuchou$, najpierw pojawia się wydarzenie kończące. Wybierz w nim opcję i pozwól, by upłynął czas, aby dokończyć zjednoczenie."
+ fuj_unification_in_progress_tt: "Żadne zjednoczenie nie jest już w toku"
  fuj_start_sengoku: "Rozpocznij Sengoku jidai"
  fuj_start_sengoku_desc: "Sytuacja Sengoku jidai natychmiast staje się aktywna. Dalej przebiega tak jak zwykłe Sengoku jidai."
  fuj_forts.1.title: "Budowle obronne zaanektowanych ziem"
