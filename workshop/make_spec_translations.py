@@ -30,6 +30,7 @@ T["german"] = dict(
  intro="Fügt den Hauptaktionen im Fenster des Japanischen Shogunats zwei Schaltflächen hinzu. Jedes Mitglied des Shogunats (Daimios, der Shōgun, beide Kaiserhöfe) kann sie nutzen. Die KI nutzt sie nie.",
  sengoku_h="Die Sengoku Jidai herbeiführen",
  sengoku=["Startet die Situation Sengoku Jidai, ohne auf das Startjahr oder andere Bedingungen zu warten. Danach verläuft sie wie eine gewöhnliche Sengoku Jidai.",
+  "Wird sie früh (vor 1400) gestartet, treten einige historische Ereignisse der Ashikaga möglicherweise nicht ein.",
   "Startjahr, Kriegsanzahl und Ereignisraten werden nicht verändert.",
   "Nicht verfügbar, während die Sengoku Jidai läuft oder nachdem sie beendet ist."],
  annex_h="Alle Daimios annektieren",
@@ -54,7 +55,8 @@ T["german"] = dict(
   "Haben die durch Annexion gewonnenen Lande Verteidigungsgebäude (Einpfählung, Burg, Bastion, Sternfestung, Festung, Stadtmauern, Küstenfestung, Marinebatterie), können Sie per Ereignis alle behalten, nur die an der Küste behalten oder alle abreißen. Gebäude in Landen, die Ihnen schon gehörten, und einzigartige Monumente sind nicht betroffen.",
   "Die Annexionsereignisse je Land treten nicht ein, daher entfallen deren Meinungsmali bei Nachbarn und Untertanen."],
  notes_h="Hinweise",
- notes=["Nach der Annexion können viele Meldungen erscheinen und Fehler fortlaufend protokolliert werden. Schließen Sie die Fenster mit Esc.",
+ notes=["Nach der Annexion können viele Meldungen erscheinen. Schließen Sie die Fenster mit Esc.",
+  "Schließen Sie das Fenster des Japanischen Shogunats, bevor Sie im Ereignis „Das Ende der Sengoku Jidai“ eine Option wählen. Wird das Shogunat bei geöffnetem Fenster aufgelöst, können fortlaufend Fehler protokolliert werden; das Schließen des Fensters mit Esc beendet dies.",
   "Aktivieren Sie die beiden Original-Mods nicht zusammen mit diesem.",
   "Keine Vanilla-Datei wird überschrieben und keine UI-Datei geändert."])
 
@@ -64,6 +66,7 @@ T["spanish"] = dict(
  intro="Añade dos botones a las Acciones principales de la pantalla del Sogunato japonés. Puede usarlos cualquier miembro del sogunato (daimio, el sogún o cualquiera de las cortes imperiales). La IA nunca los usa.",
  sengoku_h="Provocar la Sengoku Jidai",
  sengoku=["Inicia la situación Sengoku Jidai sin esperar al año inicial ni a otras condiciones. A partir de entonces transcurre como una Sengoku Jidai normal.",
+  "Si se inicia pronto (antes de 1400), puede que no se produzcan algunos acontecimientos históricos de los Ashikaga.",
   "No cambia el año inicial, el número de guerras ni la frecuencia de acontecimientos.",
   "No está disponible mientras la Sengoku Jidai está activa ni después de que termine."],
  annex_h="Anexar a todos los daimio",
@@ -88,7 +91,8 @@ T["spanish"] = dict(
   "Si las tierras obtenidas por la anexión tienen edificios defensivos (empalizada, castillo, traza italiana, bastión, fortaleza, murallas de la ciudad, fortaleza costera, batería naval), un acontecimiento permite conservarlos todos, conservar solo los costeros o derribarlos todos. No afecta a las tierras que ya poseías ni a los monumentos únicos.",
   "No se producen los acontecimientos de anexión de cada país, por lo que no se aplican sus penalizaciones de opinión de vecinos y súbditos."],
  notes_h="Notas",
- notes=["Tras anexar pueden salir muchos avisos y seguir registrándose errores. Cierra las ventanas con Esc.",
+ notes=["Tras anexar pueden salir muchos avisos. Cierra las ventanas con Esc.",
+  "Cierra la pantalla del Sogunato japonés antes de elegir la opción del acontecimiento «El fin de la Sengoku Jidai». Si el sogunato se disuelve con esa pantalla abierta, pueden seguir registrándose errores; al cerrarla con Esc se detienen.",
   "No actives los dos mods originales junto con este.",
   "No se sobrescribe ningún archivo del juego base ni se cambia ningún archivo de interfaz."])
 
@@ -98,6 +102,7 @@ T["french"] = dict(
  intro="Ajoute deux boutons aux Actions principales de l'écran du Shogunat japonais. Tout membre du shogunat (daimyōs, le Shōgun, les deux cours impériales) peut les utiliser. L'IA ne les utilise jamais.",
  sengoku_h="Déclencher l'Époque Sengoku",
  sengoku=["Lance la conjoncture Époque Sengoku sans attendre l'année de début ni d'autres conditions. Elle se déroule ensuite comme une Époque Sengoku ordinaire.",
+  "La déclencher tôt (avant 1400) peut empêcher certains événements historiques des Ashikaga de se produire.",
   "L'année de début, le nombre de guerres et la fréquence des événements ne changent pas.",
   "Indisponible pendant l'Époque Sengoku et après sa fin."],
  annex_h="Annexer tous les daimyōs",
@@ -122,7 +127,8 @@ T["french"] = dict(
   "Si les terres gagnées par annexion ont des bâtiments défensifs (palissade, château, bastion, forteresse en étoile, citadelle, remparts, fort côtier, batterie côtière), un événement permet de tous les garder, de ne garder que ceux de la côte ou de tous les démolir. Les terres que vous possédiez déjà et les monuments uniques ne sont pas concernés.",
   "Les événements d'annexion propres à chaque pays ne se produisent pas : leurs malus d'opinion chez les voisins et les sujets ne s'appliquent pas."],
  notes_h="Remarques",
- notes=["Après l'annexion, de nombreuses notifications peuvent apparaître et des erreurs continuer à être consignées. Fermez les fenêtres avec Échap.",
+ notes=["Après l'annexion, de nombreuses notifications peuvent apparaître. Fermez les fenêtres avec Échap.",
+  "Fermez l'écran du Shogunat japonais avant de choisir l'option de l'événement « La fin de l'ère Sengoku ». Si le shogunat est dissous alors que cet écran est ouvert, des erreurs peuvent continuer à être consignées ; fermer l'écran avec Échap les arrête.",
   "N'activez pas les deux mods d'origine avec celui-ci.",
   "Aucun fichier du jeu de base n'est écrasé et aucun fichier d'interface n'est modifié."])
 
@@ -132,6 +138,7 @@ T["korean"] = dict(
  intro="일본 막부 화면의 주요 행동에 버튼 두 개를 추가합니다. 막부 구성국(다이묘, 쇼군, 두 조정)이라면 누구나 쓸 수 있습니다. AI는 사용하지 않습니다.",
  sengoku_h="전국 시대 시작",
  sengoku=["시작 연도 같은 조건을 기다리지 않고 상황 '전국 시대'를 시작합니다. 이후에는 일반적인 전국 시대와 똑같이 진행됩니다.",
+  "일찍(1400년 전에) 시작하면 아시카가의 역사 이벤트 일부가 발생하지 않을 수 있습니다.",
   "시작 연도, 전쟁 수, 이벤트 빈도는 바꾸지 않습니다.",
   "전국 시대가 진행 중이거나 끝난 뒤에는 사용할 수 없습니다."],
  annex_h="모든 다이묘 합병",
@@ -156,7 +163,8 @@ T["korean"] = dict(
   "합병으로 얻은 땅에 방어 건물(방책, 성, 보루, 성형 요새, 대요새, 성벽, 해안 요새, 해상군 포대)이 있으면, 이벤트에서 모두 남기기, 해안의 것만 남기기, 모두 철거하기를 고릅니다. 원래 우리 땅에 있던 것과 고유 건축물은 바뀌지 않습니다.",
   "국가별 합병 이벤트는 발생하지 않으며, 그에 따른 이웃국과 속국의 평가 하락도 없습니다."],
  notes_h="주의",
- notes=["합병 후 알림이 많이 뜨고 오류가 계속 기록될 수 있습니다. Esc로 창을 닫으세요.",
+ notes=["합병 후 알림이 많이 뜰 수 있습니다. Esc로 창을 닫으세요.",
+  "'전국 시대의 결말' 이벤트의 선택지를 고르기 전에 일본 막부 화면을 닫으세요. 화면이 열린 채로 막부가 해체되면 오류가 계속 기록될 수 있으며, Esc로 화면을 닫으면 멈춥니다.",
   "원본 모드 두 개와 함께 사용하지 마세요.",
   "바닐라 파일을 덮어쓰지 않으며 UI 파일도 바꾸지 않습니다."])
 
@@ -166,6 +174,7 @@ T["polish"] = dict(
  intro="Dodaje dwa przyciski do Działań głównych na ekranie Siogunatu japońskiego. Może ich użyć każdy członek siogunatu (daimyo, siogun, oba dwory cesarskie). SI nigdy ich nie używa.",
  sengoku_h="Rozpocznij Sengoku jidai",
  sengoku=["Rozpoczyna sytuację Sengoku jidai bez czekania na rok rozpoczęcia i inne warunki. Dalej przebiega tak jak zwykłe Sengoku jidai.",
+  "Wczesne rozpoczęcie (przed 1400 r.) może sprawić, że niektóre historyczne wydarzenia Ashikaga nie zajdą.",
   "Rok rozpoczęcia, liczba wojen i częstość wydarzeń nie ulegają zmianie.",
   "Niedostępne, gdy Sengoku jidai trwa lub już się zakończyło."],
  annex_h="Anektuj wszystkich daimyo",
@@ -190,7 +199,8 @@ T["polish"] = dict(
   "Jeśli ziemie zdobyte przez aneksję mają budowle obronne (palisada, zamek, bastion, twierdza gwiazda, forteca, mury miejskie, fort przybrzeżny, bateria obrony wybrzeża), wydarzenie pozwala zachować wszystkie, tylko te na wybrzeżu albo zburzyć wszystkie. Ziemie, które już do ciebie należały, i unikatowe zabytki pozostają bez zmian.",
   "Wydarzenia aneksji dla poszczególnych krajów nie zachodzą, więc nie ma związanych z nimi kar do opinii sąsiadów i poddanych."],
  notes_h="Uwagi",
- notes=["Po aneksji może pojawić się wiele powiadomień, a błędy mogą być stale zapisywane w dzienniku. Zamknij okna klawiszem Esc.",
+ notes=["Po aneksji może pojawić się wiele powiadomień. Zamknij okna klawiszem Esc.",
+  "Zamknij ekran Siogunatu japońskiego, zanim wybierzesz opcję w wydarzeniu „Koniec okresu Sengoku Jidai”. Jeśli siogunat zostanie rozwiązany przy otwartym ekranie, błędy mogą być stale zapisywane w dzienniku; zamknięcie ekranu klawiszem Esc to zatrzymuje.",
   "Nie włączaj obu oryginalnych modów razem z tym.",
   "Żaden plik podstawowej gry nie jest nadpisywany i żaden plik interfejsu nie jest zmieniany."])
 
@@ -200,6 +210,7 @@ T["braz_por"] = dict(
  intro="Adiciona dois botões às Ações Principais da tela do Xogunato Japonês. Qualquer membro do xogunato (daimiôs, o Xogum e as duas cortes imperiais) pode usá-los. A IA nunca os usa.",
  sengoku_h="Dar início ao Sengoku Jidai",
  sengoku=["Inicia a situação Sengoku Jidai sem esperar o ano inicial nem outras condições. A partir daí, transcorre como um Sengoku Jidai normal.",
+  "Iniciá-lo cedo (antes de 1400) pode impedir que alguns eventos históricos dos Ashikaga ocorram.",
   "O ano inicial, o número de guerras e a frequência de eventos não mudam.",
   "Indisponível enquanto o Sengoku Jidai está ativo ou depois que ele termina."],
  annex_h="Anexar todos os daimiôs",
@@ -224,7 +235,8 @@ T["braz_por"] = dict(
   "Se as terras obtidas pela anexação tiverem edificações defensivas (paliçada, castelo, bastião, fortificação abaluartada, fortaleza, muralhas de cidade, forte costeiro, bateria naval), um evento permite manter todas, manter apenas as costeiras ou demolir todas. As terras que você já possuía e os monumentos únicos não são afetados.",
   "Os eventos de anexação de cada país não ocorrem, portanto não há as penalidades de opinião de vizinhos e súditos causadas por eles."],
  notes_h="Observações",
- notes=["Após anexar, podem surgir muitos avisos e erros podem continuar sendo registrados. Feche as janelas com Esc.",
+ notes=["Após anexar, podem surgir muitos avisos. Feche as janelas com Esc.",
+  "Feche a tela do Xogunato Japonês antes de escolher a opção do evento “O Fim do Sengoku Jidai”. Se o xogunato for dissolvido com essa tela aberta, erros podem continuar sendo registrados; fechar a tela com Esc os interrompe.",
   "Não ative os dois mods originais junto com este.",
   "Nenhum arquivo do jogo base é sobrescrito e nenhum arquivo de interface é alterado."])
 
@@ -234,6 +246,7 @@ T["russian"] = dict(
  intro="Добавляет две кнопки в «Основные действия» на экране Японского сёгуната. Ими может пользоваться любой участник сёгуната (даймё, сёгун, оба императорских двора). ИИ их никогда не использует.",
  sengoku_h="Начать период Сэнгоку",
  sengoku=["Начинает ситуацию «Период Сэнгоку», не дожидаясь года начала и других условий. Далее всё идёт как в обычный период Сэнгоку.",
+  "Если начать его рано (до 1400 года), некоторые исторические события Асикага могут не произойти.",
   "Год начала, число войн и частота событий не меняются.",
   "Недоступно, пока период Сэнгоку идёт и после его окончания."],
  annex_h="Присоединить всех даймё",
@@ -258,7 +271,8 @@ T["russian"] = dict(
   "Если на полученных землях есть оборонительные сооружения (укрепление, замок, бастион, штерншанц, крепость, городские стены, береговая крепость, береговая батарея), событие позволяет сохранить все, только прибрежные или снести все. Земли, которые уже были вашими, и уникальные памятники не затрагиваются.",
   "События присоединения отдельных держав не происходят, поэтому связанных с ними штрафов к мнению соседей и подданных нет."],
  notes_h="Примечания",
- notes=["После присоединения возможны многочисленные уведомления, а ошибки могут постоянно записываться в журнал. Закройте окна клавишей Esc.",
+ notes=["После присоединения возможны многочисленные уведомления. Закройте окна клавишей Esc.",
+  "Закройте экран Японского сёгуната, прежде чем выбрать вариант в событии «Окончание периода Сэнгоку». Если сёгунат будет распущен при открытом экране, ошибки могут постоянно записываться в журнал; если закрыть экран клавишей Esc, это прекратится.",
   "Не включайте два оригинальных мода вместе с этим.",
   "Файлы базовой игры не перезаписываются, файлы интерфейса не изменяются."])
 
@@ -268,6 +282,7 @@ T["turkish"] = dict(
  intro="Japon Şogunluğu ekranındaki Ana Eylemler'e iki düğme ekler. Her şogunluk üyesi (daimyōlar, Şogun, iki imparatorluk sarayı) kullanabilir. Yapay zekâ bunları asla kullanmaz.",
  sengoku_h="Sengoku Dönemi'ni başlat",
  sengoku=["Başlangıç yılını ve diğer koşulları beklemeden Sengoku Dönemi durumunu başlatır. Sonrasında olağan bir Sengoku Dönemi gibi ilerler.",
+  "Erken (1400'den önce) başlatılırsa Aşikaga'nın bazı tarihî olayları gerçekleşmeyebilir.",
   "Başlangıç yılı, savaş sayısı ve olay sıklığı değişmez.",
   "Sengoku Dönemi sürerken veya sona erdikten sonra kullanılamaz."],
  annex_h="Tüm daimyōları ilhak et",
@@ -292,7 +307,8 @@ T["turkish"] = dict(
   "İlhakla kazanılan topraklarda savunma yapıları (şarampol, kale, burç, yıldız kale, hisar, şehir surları, kıyı tahkimatı, donanma topu) varsa bir olayla hepsini koruyabilir, yalnızca kıyıdakileri koruyabilir veya hepsini yıkabilirsiniz. Zaten sahip olduğunuz topraklar ve eşsiz anıtlar etkilenmez.",
   "Ülke başına ilhak olayları gerçekleşmez; bu yüzden komşuların ve tabilerin bunlardan doğan görüş cezaları uygulanmaz."],
  notes_h="Notlar",
- notes=["İlhaktan sonra çok sayıda bildirim çıkabilir ve günlüğe sürekli hata yazılabilir. Pencereleri Esc ile kapatın.",
+ notes=["İlhaktan sonra çok sayıda bildirim çıkabilir. Pencereleri Esc ile kapatın.",
+  "“Sengoku Dönemi'nin Sonu” olayındaki seçeneği seçmeden önce Japon Şogunluğu ekranını kapatın. Şogunluk bu ekran açıkken feshedilirse günlüğe sürekli hata yazılabilir; ekranı Esc ile kapatmak bunu durdurur.",
   "İki özgün modu bu modla birlikte etkinleştirmeyin.",
   "Hiçbir temel oyun dosyasının üzerine yazılmaz ve hiçbir arayüz dosyası değiştirilmez."])
 
@@ -302,6 +318,7 @@ T["simp_chinese"] = dict(
  intro="在日本幕府界面的主要行动中添加两个按钮。任何幕府成员（大名、征夷大将军、两个朝廷）都可以使用。AI 不会使用。",
  sengoku_h="开启战国时代",
  sengoku=["无需等待开始年份等条件，直接开启局势“战国时代”。此后的进程与通常的战国时代相同。",
+  "过早（1400年之前）开启战国时代，部分足利的历史事件可能不会触发。",
   "不修改开始年份、战争数量和事件频率。",
   "战国时代进行中或结束后无法使用。"],
  annex_h="吞并所有大名",
@@ -326,7 +343,8 @@ T["simp_chinese"] = dict(
   "若吞并所得土地上有防御建筑（栅栏、城堡、棱堡、星堡、要塞、市镇城墙、岸防工事、海防炮台），可通过事件选择全部保留、只保留沿海的或全部拆除。你原有土地上的建筑和独特建筑不受影响。",
   "不会触发针对各国的吞并事件，因此也没有由此带来的邻国和附属国好感下降。"],
  notes_h="注意",
- notes=["吞并后可能出现大量通知，日志中可能持续记录错误。请按 Esc 关闭窗口。",
+ notes=["吞并后可能出现大量通知。请按 Esc 关闭窗口。",
+  "在选择事件“战国时代的终结”的选项之前，请先关闭日本幕府界面。若在该界面打开时幕府解散，日志中可能持续记录错误；按 Esc 关闭界面即可停止。",
   "请勿将两个原模组与本模组同时启用。",
   "不覆盖任何原版文件，也不修改任何界面文件。"])
 

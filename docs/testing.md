@@ -1,6 +1,7 @@
 # 実機テスト（Mac / CrossOver、1.4.9、2026-11-28 時点）
 
 起動の詳細は `~/games/eu5/.claude/skills/game-launch-mac/SKILL.md`。
+画面操作の参考（座標、コンソール、ロード、カメラ）: `~/games/eu5/work/engine-rules/<版>/screenshots/operations/buttons.md`（現在は `1.4.9`。`orca computer --restore-window` で操作した例）。
 
 ## 前提
 
