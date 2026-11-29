@@ -169,8 +169,9 @@ debug mode（英語）。起動し直した状態で、併合後のロックと 
 ## Workshop 公開前
 
 - 説明文は Steam の言語ごとの欄に登録する。順番: english, german, spanish, french, japanese, korean, polish, braz_por, russian, turkish, simp_chinese
-- 英語は全文で `workshop/spec/english.bbcode` を手で直す。他の 10 言語は短い版で、`workshop/make_spec_translations.py` を直して再生成。英語版へのリンクは同ファイルの `OWN_ID`（3847746110）から付く
+- 説明文は 11 言語とも全文。直す時は `workshop/spec/` の英語と日本語を手で、他 9 言語は `workshop/make_spec_translations.py` を直して再生成し、Workshop の「タイトル & 説明の編集」で言語ごとに保存する
 - スクリーンショットは `workshop/screenshots/` の 8 枚（併合ボタンの修正後、2026-11-29、英語表示、`-debug_mode` なし、2560×1440、足利の新規開始。併合は開始当日の戦国中）。併合の見た目や説明文を変える修正をしたら撮り直す
 - 公開先: Workshop ID `3847746110`。2026-11-29 に Mac の SteamCMD（`~/steamcmd`）で非公開として作成した。定義は `../_release/upload.vdf`（ID を保持するので消さない。repo 外）
 - 更新: `sh tools/build-release.sh` の後、ターミナルで `cd ~/steamcmd && ./steamcmd.sh +login <アカウント> +workshop_build_item /Users/lencon/games/EU5mod/_release/upload.vdf +quit`。実行中は eu5 の利用枠を取る。VDF は `\"` を解釈しないので、説明文に半角の引用符を使わない。`changenote` は毎回直す
 - SteamCMD ではタグと英語以外の言語の説明は設定できない
+- 2026-11-29 の状態（非公開）: SteamCMD で中身・サムネイル・英語の説明を投稿し、Web（Chrome）で画像 8 枚と 11 言語の全文を登録した（保存後の本文は手元と一致）。未実施: タグ、公開への切り替え、元の作者への連絡
