@@ -1,7 +1,8 @@
 ﻿l_french:
  annex_all_daimyo: "Annexer tous les daimyōs"
- annex_all_daimyo_desc: "Annexer de force tous les daimyōs et dissoudre le Shogunat japonais. Les personnages vivants des pays annexés nous rejoignent.\n\nSi nous ne sommes pas la Famille impériale japonaise, une cour impériale subsiste (celle que nous soutenons, sinon Jimyōin-tō), mais son Gosho est démoli. Dans le cas contraire, l'autre cour est elle aussi annexée.\n\nPendant $nanbokuchou$, son évènement de fin survient d'abord. Choisissez son option et laissez le temps passer pour achever l'unification."
+ annex_all_daimyo_desc: "Annexer de force tous les daimyōs et unifier le Japon. Les personnages vivants des pays annexés nous rejoignent.\n\nSi nous ne sommes pas la Famille impériale japonaise, une cour impériale subsiste (celle que nous soutenons, sinon Jimyōin-tō) et nous devenons shogun. Dans l'évènement « $sengoku.2.title$ », nous choisissons alors de conserver le shogunat, ou de le dissoudre et de démolir le Gosho de la cour. Dans le cas contraire, l'autre cour est elle aussi annexée et l'évènement dissout le shogunat.\n\nPendant l'$nanbokuchou$, son évènement de fin survient d'abord. Choisissez son option et laissez le temps passer ; l'annexion suit."
  fuj_unification_in_progress_tt: "Aucune unification n'est déjà en cours"
+ fuj_already_unified_tt: "Le Japon n'a pas encore été unifié par cette action"
  fuj_start_sengoku: "Déclencher l'Époque Sengoku"
  fuj_start_sengoku_desc: "La conjoncture Époque Sengoku devient active immédiatement. Elle se déroule ensuite comme une Époque Sengoku ordinaire."
  fuj_forts.1.title: "Bâtiments défensifs des terres annexées"

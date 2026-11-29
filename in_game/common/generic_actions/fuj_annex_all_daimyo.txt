@@ -18,13 +18,22 @@ annex_all_daimyo = {
 		}
 	}
 
-	# Disabled while an earlier use is still waiting for the Nanbokucho ending to be resolved.
+	# Disabled while an earlier use is still waiting for the Nanbokucho ending to be resolved,
+	# and for good once the unification is done.
 	allow = {
 		custom_tooltip = {
 			text = fuj_unification_in_progress_tt
 			NOT = {
 				international_organization:japanese_shogunate = {
 					any_international_organization_member = { has_variable = fuj_unifying }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = fuj_already_unified_tt
+			NOT = {
+				international_organization:japanese_shogunate = {
+					any_international_organization_member = { has_variable = fuj_unified }
 				}
 			}
 		}
@@ -44,52 +53,6 @@ annex_all_daimyo = {
 	}
 
 	effect = {
-		scope:actor = {
-			# A building-based actor becomes a landed country and takes every location where it has buildings.
-			if = {
-				limit = {
-					country_type = building
-				}
-				change_country_type = location
-				every_owned_foreign_building_location = {
-					# As vanilla does when a clan becomes landed, the actor's own Yamashiro becomes
-					# a Stockade. Check while it is still a foreign building.
-					if = {
-						limit = {
-							any_foreign_buildings_in_location = {
-								owner ?= scope:actor
-								building_type = building_type:yamashiro
-							}
-						}
-						set_variable = fuj_own_yamashiro
-					}
-					change_location_owner = scope:actor
-					add_core = scope:actor
-					change_integration_level = core
-					if = {
-						limit = { has_variable = fuj_own_yamashiro }
-						remove_variable = fuj_own_yamashiro
-						if = {
-							limit = {
-								NOR = {
-									has_building = building_type:stockade
-									has_building = building_type:castle
-								}
-							}
-							change_building_level_in_location = {
-								building = building_type:stockade
-								value = 1
-							}
-						}
-					}
-					else = {
-						# Not defended by the actor before: defensive buildings here count as acquired.
-						set_variable = fuj_acquired
-					}
-				}
-			}
-		}
-
 		# A non-imperial actor leaves one imperial court standing, as in a normal unification:
 		# the court the actor supports, otherwise the Northern Court.
 		if = {
@@ -125,67 +88,9 @@ annex_all_daimyo = {
 			}
 		}
 
-		# Move living characters to the actor before annexing, otherwise they are lost.
-		# No estate is changed here: nobles, clergy and burghers keep theirs. Observed in 1.4.9,
-		# the game itself moves most former crown estate members to the nobility.
-		# A kept court keeps its own characters.
-		# All characters are collected first so that none is skipped while moving.
-		hidden_effect = {
-			international_organization:japanese_shogunate = {
-				every_international_organization_member = {
-					limit = {
-						NOT = { this = scope:actor }
-						NOT = { has_variable = fuj_keep_court }
-					}
-					every_character = {
-						limit = { is_alive = yes }
-						add_to_list = fuj_characters
-					}
-				}
-			}
-			every_in_list = {
-				list = fuj_characters
-				move_country = scope:actor
-			}
-		}
-
-		# Mark the locations about to be annexed, so that only their defensive buildings
-		# are offered for removal afterwards.
-		hidden_effect = {
-			international_organization:japanese_shogunate = {
-				every_international_organization_member = {
-					limit = {
-						NOT = { this = scope:actor }
-						NOT = { has_variable = fuj_keep_court }
-					}
-					every_owned_location = {
-						set_variable = fuj_acquired
-					}
-				}
-			}
-		}
-
-		# Annex every other member except a court that is being kept.
-		international_organization:japanese_shogunate = {
-			every_international_organization_member = {
-				limit = {
-					NOT = { this = scope:actor }
-					NOT = { has_variable = fuj_keep_court }
-				}
-				# Suppresses the per-country annexation event (diplomatic_annex.1).
-				set_variable = no_annex_event_trigger
-				scope:actor = {
-					annex_country = {
-						country = prev
-						reason = Diplomatic
-					}
-				}
-			}
-		}
-
 		# Vanilla never dissolves the shogunate during the Nanbokucho, and its ending cannot run
 		# afterwards. While it is active, end it first, wait for the player to resolve the vanilla
-		# ending, and finish the unification from fuj_unify.1.
+		# ending, and annex from fuj_unify.1. Nobody is annexed before that.
 		if = {
 			limit = {
 				is_situation_active = situation:nanbokuchou
@@ -197,44 +102,49 @@ annex_all_daimyo = {
 				}
 			}
 			scope:actor = { set_variable = fuj_unifying }
-			fuj_end_nanbokuchou = yes
-			# The kept court leaves at once and the actor remembers it. With only the actor and a court
-			# as members, vanilla would end the Sengoku Jidai and send its event to the court as well.
+			# As in vanilla's forced abdication, every court but the winner loses the emperor status.
+			# The winner is the actor if imperial, otherwise the court being kept.
 			international_organization:japanese_shogunate = {
 				every_international_organization_member = {
-					limit = { has_variable = fuj_keep_court }
-					add_to_list = fuj_leaving_courts
+					limit = {
+						has_special_status_in_international_organization = {
+							type = special_status:japanese_emperor
+							international_organization = international_organization:japanese_shogunate
+						}
+						trigger_if = {
+							limit = {
+								scope:actor = { has_reform = government_reform:japanese_imperial_family }
+							}
+							NOT = { this = scope:actor }
+						}
+						trigger_else = {
+							NOT = { has_variable = fuj_keep_court }
+						}
+					}
+					add_to_list = fuj_losing_courts
 				}
 			}
 			every_in_list = {
-				list = fuj_leaving_courts
-				save_scope_as = fuj_court
-				scope:actor = {
-					set_variable = {
-						name = fuj_waiting_court
-						value = scope:fuj_court
-					}
-				}
-				remove_variable = fuj_keep_court
+				list = fuj_losing_courts
+				save_scope_as = fuj_losing_court
 				international_organization:japanese_shogunate = {
-					remove_country_from_international_organization = scope:fuj_court
+					international_organization_remove_special_status = {
+						type = special_status:japanese_emperor
+						country = scope:fuj_losing_court
+					}
 				}
 			}
-			# Should the Sengoku Jidai end by itself while waiting, it must form Japan for a
-			# non-imperial actor and must not turn to an annexed daimyo.
-			if = {
-				limit = { is_situation_active = situation:sengoku }
-				scope:actor = { set_variable = fuj_sengoku_was_active }
-				if = {
-					limit = {
-						scope:actor = { NOT = { has_reform = government_reform:japanese_imperial_family } }
+			fuj_end_nanbokuchou = yes
+			international_organization:japanese_shogunate = {
+				every_international_organization_member = {
+					limit = { has_variable = fuj_keep_court }
+					save_scope_as = fuj_court
+					scope:actor = {
+						set_variable = {
+							name = fuj_waiting_court
+							value = scope:fuj_court
+						}
 					}
-					international_organization:japanese_shogunate = {
-						set_leader_country = scope:actor
-					}
-				}
-				else = {
-					situation:sengoku = { remove_variable = sengoku_threatening_daimyo }
 				}
 			}
 			scope:actor = {

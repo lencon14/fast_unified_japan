@@ -357,5 +357,90 @@ T["simp_chinese"] = dict(
   "请勿将两个原模组与本模组同时启用。",
   "不覆盖任何原版文件，也不修改任何界面文件。"])
 
+# Overrides for the court choice and the Nanbokucho flow: (court items, Nanbokucho item, ending item).
+U = {}
+U["german"] = ([
+  'Ein Kaiserhof bleibt bestehen (der von Ihnen unterstützte, sonst Jimyōin) und bleibt im Shogunat.',
+  'Sie werden Shogun. Im Ereignis „Das Ende der Sengoku Jidai“ wählen Sie: „Wir sind siegreich!“ behält das Shogunat mit diesem Hof (beide Schaltflächen sind dann nicht mehr verfügbar); „Nicht einmal die kaiserliche Familie kann sich unserer Autorität widersetzen!“ löst es auf und schleift das Gosho des Hofes.',
+  'Behalten Sie das Shogunat, ohne dass eine Sengoku Jidai stattgefunden hat, bleibt das Gesetz „Übersee-Interaktion“ nicht verfügbar, und die gewöhnliche Sengoku Jidai kann ab 1400 noch beginnen und sofort enden.',
+ ],
+ 'Läuft die Namboku-chō Jidai, beendet die Schaltfläche sie zuerst: Der andere Hof verliert seinen Kaiserstatus, das Ereignis „Ende der Namboku-chō Jidai“ tritt ein, und der verbleibende Hof (oder Ihr eigener) wird zu Yamato und verlegt die Hauptstadt nach Kyōto, wo ein Gosho steht. Noch wird niemand annektiert. Wählen Sie die Option und lassen Sie mindestens einen Tag vergehen; dann folgt die Annexion.',
+ 'Sie werden ein Großreich und das Ereignis „Das Ende der Sengoku Jidai“ tritt ein. Bleibt neben Ihnen kein Hof, löst dessen Option das Shogunat auf.')
+U["spanish"] = ([
+  'Sobrevive una corte imperial (la que apoyas o, en su defecto, Jimyōin) y permanece en el sogunato.',
+  'Pasas a ser sogún. En el acontecimiento «El fin de la Sengoku Jidai» eliges: «¡La victoria es nuestra!» mantiene el sogunato con esa corte (los dos botones dejan de estar disponibles); «Ni la familia imperial puede desafiar nuestra autoridad.» lo disuelve y demuele el Gosho de la corte.',
+  'Si mantienes el sogunato sin que haya habido una Sengoku Jidai, la ley «Interacción exterior» sigue sin estar disponible, y la Sengoku Jidai normal aún puede empezar a partir de 1400 y terminar enseguida.',
+ ],
+ 'Durante el Nanbokuchō Jidai, el botón primero le pone fin: la otra corte pierde su condición imperial, se produce el acontecimiento «Fin del Nanbokuchō Jidai» y la corte superviviente (o la tuya) pasa a ser Yamato y traslada su capital a Kyōto, con un Gosho. Todavía no se anexa a nadie. Elige la opción y deja pasar al menos un día; después llega la anexión.',
+ 'Te conviertes en un Imperio y se produce el acontecimiento «El fin de la Sengoku Jidai». Si no queda ninguna corte además de ti, su opción disuelve el sogunato.')
+U["french"] = ([
+  'Une cour impériale subsiste (celle que vous soutenez, sinon Jimyōin-tō) et reste dans le shogunat.',
+  "Vous devenez shogun. Dans l'évènement « La fin de l'ère Sengoku », vous choisissez : « Nous sommes victorieux ! » conserve le shogunat avec cette cour (les deux boutons deviennent alors indisponibles) ; « Pas même la famille impériale ne peut défier notre autorité. » le dissout et démolit le Gosho de la cour.",
+  "Si vous conservez le shogunat sans qu'une époque Sengoku ait eu lieu, la loi « Interaction outre-mer » reste indisponible, et l'époque Sengoku ordinaire peut encore commencer à partir de 1400 et se terminer aussitôt.",
+ ],
+ "Pendant l'époque Nanboku-chō, le bouton y met d'abord fin : l'autre cour perd son statut impérial, l'évènement de fin de cette époque survient, et la cour restante (ou la vôtre) devient Yamato et transfère sa capitale à Kyōto, avec un Gosho. Personne n'est encore annexé. Choisissez l'option et laissez passer au moins un jour ; l'annexion suit alors.",
+ "Vous devenez un Empire et l'évènement « La fin de l'ère Sengoku » se produit. S'il ne reste aucune cour à vos côtés, son option dissout le shogunat.")
+U["korean"] = ([
+  '조정 하나가 남으며(우리가 지지하는 조정, 없으면 지묘인) 막부에 그대로 있습니다.',
+  "우리나라는 쇼군이 됩니다. '전국 시대의 결말' 이벤트에서 선택합니다. '우리가 승리했도다!'는 그 조정과 함께 막부를 유지합니다(이후 두 버튼은 사용할 수 없습니다). '황가마저도 우리의 권위에 거역할 수는 없을 것이다.'는 막부를 해체하고 조정의 어소를 헙니다.",
+  "전국 시대를 거치지 않고 막부를 유지하면 '대외 교류' 법률은 계속 사용할 수 없으며, 1400년 이후 일반 전국 시대가 시작되어 곧바로 끝날 수 있습니다.",
+ ],
+ "남북조 시대 중에는 버튼이 먼저 남북조 시대를 끝냅니다. 다른 조정은 천황의 지위를 잃고 '남북조 시대의 결말' 이벤트가 발생하며, 남은 조정(또는 우리 조정)은 야마토가 되어 어소가 있는 교토로 천도합니다. 이때는 아직 합병하지 않습니다. 선택지를 고르고 하루 이상 시간을 흐르게 하면 합병이 이루어집니다.",
+ "우리나라는 제국이 되고 '전국 시대의 결말' 이벤트가 발생합니다. 우리 외에 남는 조정이 없으면 그 선택지로 막부가 해체됩니다.")
+U["polish"] = ([
+  'Zostaje jeden dwór cesarski (ten, który popierasz, a w przeciwnym razie Jimyōin) i pozostaje w siogunacie.',
+  'Zostajesz siogunem. W wydarzeniu „Koniec okresu Sengoku Jidai” wybierasz: „Zwyciężyliśmy!” zachowuje siogunat z tym dworem (oba przyciski stają się wtedy niedostępne); „Nawet ród cesarski nie może podważyć naszej władzy.” rozwiązuje go i burzy Gosho dworu.',
+  'Jeśli zachowasz siogunat, choć nie było okresu Sengoku Jidai, prawo „Interakcja zamorska” pozostaje niedostępne, a zwykły okres Sengoku Jidai może jeszcze rozpocząć się od 1400 roku i od razu się zakończyć.',
+ ],
+ 'Gdy trwa Nanboku-chō jidai, przycisk najpierw go kończy: drugi dwór traci status cesarski, zachodzi wydarzenie „Koniec ery Nanboku-chō jidai”, a pozostały dwór (lub twój) staje się Yamato i przenosi stolicę do Kyōto, gdzie stoi Gosho. Nikt nie zostaje jeszcze zaanektowany. Wybierz opcję i pozwól, by upłynął co najmniej dzień; wtedy nastąpi aneksja.',
+ 'Stajesz się Cesarstwem i zachodzi wydarzenie „Koniec okresu Sengoku Jidai”. Jeśli obok ciebie nie zostaje żaden dwór, jego opcja rozwiązuje siogunat.')
+U["braz_por"] = ([
+  'Uma corte imperial sobrevive (a que você apoia ou, na falta dela, Jimyōin) e permanece no xogunato.',
+  'Você se torna xogum. No evento “O Fim do Sengoku Jidai” você escolhe: “Somos vitoriosos!” mantém o xogunato com essa corte (os dois botões ficam então indisponíveis); “Nem mesmo a Família Imperial pode desafiar nossa autoridade.” dissolve o xogunato e demole o Gosho da corte.',
+  'Se você mantiver o xogunato sem que tenha havido um Sengoku Jidai, a lei “Interação Ultramar” continua indisponível, e o Sengoku Jidai normal ainda pode começar a partir de 1400 e terminar de imediato.',
+ ],
+ 'Durante o Nanboku-chō Jidai, o botão primeiro o encerra: a outra corte perde o status imperial, ocorre o evento “Fim do Nanboku-chō Jidai”, e a corte sobrevivente (ou a sua) torna-se Yamato e muda a capital para Kyōto, com um Gosho. Ninguém é anexado ainda. Escolha a opção e deixe passar pelo menos um dia; então vem a anexação.',
+ 'Você se torna um Império e ocorre o evento “O Fim do Sengoku Jidai”. Se não restar nenhuma corte além de você, a opção dele dissolve o xogunato.')
+U["russian"] = ([
+  'Один двор сохраняется (поддерживаемый вами, иначе Дзимёин) и остаётся в сёгунате.',
+  'Вы становитесь сёгуном. Выбор в событии «Окончание периода Сэнгоку»: «Мы победили!» сохраняет сёгунат с этим двором (обе кнопки затем недоступны); «Даже императорская семья не может оспорить нашу власть.» распускает его и сносит Госё двора.',
+  'Если сохранить сёгунат без периода Сэнгоку, закон «Взаимодействие с заморскими странами» останется недоступен, а обычный период Сэнгоку может начаться с 1400 года и сразу закончиться.',
+ ],
+ 'В период Намбокутё кнопка сначала завершает его: другой двор теряет императорский статус, происходит событие о его окончании, а оставшийся двор (или ваш) становится Ямато и переносит столицу в Киото с госё. Присоединения ещё нет. Выберите вариант и дайте пройти хотя бы дню — затем последует присоединение.',
+ 'Вы становитесь Империей, и происходит событие «Окончание периода Сэнгоку». Если кроме вас дворов не остаётся, его вариант распускает сёгунат.')
+U["turkish"] = ([
+  'Bir imparatorluk sarayı varlığını sürdürür (desteklediğiniz saray, yoksa Jimyōin) ve şogunlukta kalır.',
+  "Şogun olursunuz. “Sengoku Dönemi'nin Sonu” olayında seçim yaparsınız: “Zafer bizimdir!” şogunluğu o sarayla birlikte sürdürür (iki düğme de artık kullanılamaz); “İmparatorluk Ailesi bile otoritemizi sorgulayamaz.” şogunluğu fesheder ve sarayın Gosho'sunu yıkar.",
+  "Bir Sengoku Dönemi yaşanmadan şogunluğu sürdürürseniz “Denizaşırı Etkileşim” yasası kullanılamaz kalır; olağan Sengoku Dönemi 1400'den itibaren yine başlayıp hemen bitebilir.",
+ ],
+ "Nanbokuchō Dönemi sürerken düğme önce bu dönemi bitirir: diğer saray imparatorluk statüsünü kaybeder, “Nanbokuchō Dönemi Sonu” olayı gerçekleşir ve kalan saray (veya sizinki) Yamato olup bir Gosho ile başkentini Kyōto'ya taşır. Henüz kimse ilhak edilmez. Seçeneği seçip en az bir gün geçmesine izin verin; ardından ilhak gelir.",
+ "Ülkeniz imparatorluk rütbesine yükselir ve “Sengoku Dönemi'nin Sonu” olayı gerçekleşir. Yanınızda hiç saray kalmazsa olayın seçeneği şogunluğu fesheder.")
+U["simp_chinese"] = ([
+  '保留一个朝廷（你支持的朝廷，否则为持明院），该朝廷留在幕府中。',
+  '你成为征夷大将军。在事件“战国时代的终结”中选择：“天下归于我手！”与该朝廷一起保留幕府（此后两个按钮均无法使用）；“即便是皇室也无法忤逆我们的权威。”解散幕府并拆毁该朝廷的御所。',
+  '若未经历战国时代就保留幕府，法律“锁国与开国”仍无法使用，且常规的战国时代仍可能在1400年之后开始并立即结束。',
+ ],
+ '南北朝时代进行期间，按钮会先结束该时代：另一方朝廷失去天皇地位，发生事件“南北朝时代的终结”，保留的朝廷（或你的朝廷）成为大和，迁都至设有御所的京都。此时不会吞并任何国家。选择选项并让时间至少流逝一天后，才会进行吞并。',
+ '你的国家成为帝国，并触发事件“战国时代的终结”。若除你之外没有保留任何朝廷，其选项会解散幕府。')
+
+for name, (court, nanbokucho, ending) in U.items():
+    T[name]["nonimp"][1:2] = court
+    T[name]["both"][0:2] = [nanbokucho, ending]
+
+# The court actor keeps its Gosho in Kyoto.
+G = {
+  "german": 'Ihr eigenes Gosho in Kyōto bleibt, nachdem Sie ein Land mit Gebiet geworden sind. Ein Gosho anderswo (das des Südhofes in Yoshino zu Spielbeginn) verschwindet.',
+  "spanish": 'Tu Gosho de Kyōto permanece cuando pasas a ser un país con territorio. Un Gosho en otro lugar (el inicial de la Corte del Sur en Yoshino) desaparece.',
+  "french": 'Votre Gosho de Kyōto demeure lorsque vous devenez un pays territorial. Un Gosho situé ailleurs (celui de la cour du Sud à Yoshino au début) disparaît.',
+  "korean": '교토에 있는 우리 어소는 일반 국가가 된 뒤에도 남습니다. 다른 곳의 어소(남조가 시작 시 요시노에 가진 것)는 사라집니다.',
+  "polish": 'Twoje Gosho w Kyōto pozostaje, gdy stajesz się państwem terytorialnym. Gosho w innym miejscu (początkowe Dworu Południowego w Yoshino) znika.',
+  "braz_por": 'Seu Gosho em Kyōto permanece quando você se torna um país com território. Um Gosho em outro lugar (o inicial da Corte do Sul em Yoshino) desaparece.',
+  "russian": 'Ваше госё в Киото сохраняется; госё в другом месте (у Южного двора в Ёсино) исчезает.',
+  "turkish": "Kyōto'daki kendi Gosho'nuz, toprak sahibi bir ülke olduktan sonra da kalır. Başka yerdeki Gosho (Güney Sarayı'nın başlangıçta Yoshino'daki) kaybolur.",
+  "simp_chinese": '你在京都的御所在成为领土国家后仍会保留。其他地方的御所（南朝开局时位于吉野的）会消失。',
+}
+for name, item in G.items():
+    T[name]["imp"].insert(2, item)
+
 for name, d in T.items():
     (OUT / f"{name}.bbcode").write_text(build(d), encoding="utf-8")

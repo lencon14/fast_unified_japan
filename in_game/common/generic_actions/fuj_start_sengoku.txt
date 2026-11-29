@@ -18,10 +18,27 @@ fuj_start_sengoku = {
 		}
 	}
 
-	# Disabled while the situation is active and after it has ended.
+	# Disabled while the situation is active, after it has ended, while the annex action is waiting
+	# for the Nanbokucho ending, and once it has unified the country.
 	allow = {
 		NOT = { is_situation_active = situation:sengoku }
 		situation:sengoku = { situation_has_ended = no }
+		custom_tooltip = {
+			text = fuj_unification_in_progress_tt
+			NOT = {
+				international_organization:japanese_shogunate = {
+					any_international_organization_member = { has_variable = fuj_unifying }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = fuj_already_unified_tt
+			NOT = {
+				international_organization:japanese_shogunate = {
+					any_international_organization_member = { has_variable = fuj_unified }
+				}
+			}
+		}
 	}
 
 	select_trigger = {

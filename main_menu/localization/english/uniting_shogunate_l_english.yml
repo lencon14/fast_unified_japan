@@ -1,7 +1,8 @@
 ﻿l_english:
  annex_all_daimyo: "Annex all Daimyō"
- annex_all_daimyo_desc: "Forcibly annex all Daimyō and dissolve the Japanese Shogunate. The living characters of annexed countries join us.\n\nIf we are not the Japanese Imperial Family, one Imperial Court remains (the one we support, otherwise Jimyōin), but its Gosho is demolished. If we are, the other court is annexed too.\n\nDuring the $nanbokuchou$, its ending event comes first. Choose its option and let time pass to complete the unification."
+ annex_all_daimyo_desc: "Forcibly annex all Daimyō and unify Japan. The living characters of annexed countries join us.\n\nIf we are not the Japanese Imperial Family, one Imperial Court remains (the one we support, otherwise Jimyōin) and we become the Shōgun. In the event “$sengoku.2.title$” we then choose to keep the shogunate, or to dissolve it and demolish the court's Gosho. If we are the Imperial Family, the other court is annexed too and the event dissolves the shogunate.\n\nDuring the $nanbokuchou$, its ending event comes first. Choose its option and let time pass; the annexation follows."
  fuj_unification_in_progress_tt: "No unification is already in progress"
+ fuj_already_unified_tt: "Japan has not yet been unified with this action"
  fuj_start_sengoku: "Bring about the Sengoku Jidai"
  fuj_start_sengoku_desc: "The Sengoku Jidai situation becomes active immediately. From then on, it proceeds like a regular Sengoku Jidai."
  fuj_forts.1.title: "Defensive Buildings of the Annexed Lands"

@@ -22,3 +22,15 @@ fuj_nanbokuchou_ending_resolved = {
 		always = yes
 	}
 }
+
+# Country scope: the unifying country. True if it is not imperial and an imperial court stays
+# beside it. Judged from reforms, not variables, so that the action tooltip shows the right branch.
+fuj_a_court_remains = {
+	NOT = { has_reform = government_reform:japanese_imperial_family }
+	international_organization:japanese_shogunate ?= {
+		any_international_organization_member = {
+			NOT = { this = scope:fuj_actor }
+			has_reform = government_reform:japanese_imperial_family
+		}
+	}
+}

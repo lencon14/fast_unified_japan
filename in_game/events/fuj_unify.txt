@@ -31,9 +31,9 @@ fuj_unify.1 = {
 	}
 }
 
-# Sends the vanilla "End of the Sengoku Jidai" event; it dissolves the shogunate when the actor
-# is the only member. Triggering it directly from the action makes the tooltip preview its
-# options, which logs errors while exactly two members are left.
+# Sends the vanilla "End of the Sengoku Jidai" event. With a court left, the actor chooses to keep
+# or to dissolve the shogunate; alone, it can only dissolve it. Triggering the event directly from
+# the action makes the tooltip preview its options, which logs errors while two members are left.
 fuj_unify.2 = {
 	type = country_event
 	hidden = yes
