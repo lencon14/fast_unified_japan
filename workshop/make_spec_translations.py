@@ -9,8 +9,8 @@ B = "https://steamcommunity.com/sharedfiles/filedetails/?id=3600651486"
 C = "https://steamcommunity.com/sharedfiles/filedetails/?id=3735286705"
 LA, LB, LC = f"[url={A}]fast unified japan[/url]", f"[url={B}]Early Sengoku Jidai[/url]", f"[url={C}]fast unified japan[/url]"
 
-# Workshop ID of this mod. Set it after the first upload to link to the English description.
-OWN_ID = None
+# Workshop ID of this mod, used to link to the English description.
+OWN_ID = "3847746110"
 
 T = {}
 T["german"] = dict(
