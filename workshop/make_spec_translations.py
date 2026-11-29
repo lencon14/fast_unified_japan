@@ -247,21 +247,21 @@ T["braz_por"] = dict(
   "Nenhum arquivo do jogo base é sobrescrito e nenhum arquivo de interface é alterado."])
 
 T["russian"] = dict(
- credit=f"Продолжение модов {LA} и {LB} автора yositako (оба обновлялись в последний раз в ноябре 2025 года), заново собранное для [b]Europa Universalis V 1.4[/b]. Работает самостоятельно: оригиналы не нужны.",
+ credit=f"Продолжение модов {LA} и {LB} автора yositako (оба обновлялись в последний раз в ноябре 2025 года), заново собранное для [b]Europa Universalis V 1.4[/b]. Оригиналы не нужны.",
  inspired=f"Идея выбора, что делать с оборонительными сооружениями после присоединения, взята из события по сносу укреплений в {LC} — обновлении от Rizia для версии 1.2.",
- intro="Добавляет две кнопки в «Основные действия» на экране Японского сёгуната. Ими может пользоваться любой участник сёгуната (даймё, сёгун, оба императорских двора). ИИ их никогда не использует.",
+ intro="Добавляет две кнопки в «Основные действия» на экране Японского сёгуната. Ими может пользоваться любой участник сёгуната (даймё, сёгун, оба императорских двора). ИИ их не использует.",
  sengoku_h="Начать период Сэнгоку",
  sengoku=["Начинает ситуацию «Период Сэнгоку», не дожидаясь года начала и других условий. Далее всё идёт как в обычный период Сэнгоку.",
   "Если начать его рано (до 1400 года), некоторые исторические события Асикага могут не произойти.",
   "Год начала, число войн и частота событий не меняются.",
   "Недоступно, пока период Сэнгоку идёт и после его окончания."],
  annex_h="Присоединить всех даймё",
- nonimp_h="Если использует неимператорская держава (даймё или сёгун)",
+ nonimp_h="Неимператорская держава (даймё или сёгун)",
  nonimp=["Присоединяет остальных даймё и сёгуна.",
   "Один императорский двор сохраняется (тот, который вы поддерживаете, а если такого нет — Дзимёин). Он выходит из сёгуната, а его Госё сносится.",
   "Другой двор присоединяется.",
   "Клан, основанный на сооружениях, становится державой с территорией и забирает все районы, где у него есть сооружения. Его собственные Ямасиро становятся укреплениями (кроме мест, где уже есть укрепление или замок)."],
- imp_h="Если использует императорский двор",
+ imp_h="Императорский двор",
  imp=["Присоединяет всех остальных участников, включая другой двор.",
   "Двор, основанный на сооружениях, становится державой с территорией и забирает все районы, где у него есть сооружения. Его собственные Ямасиро становятся укреплениями (кроме мест, где уже есть укрепление или замок).",
   "Ваша держава переименовывается в Японию."],
@@ -403,7 +403,7 @@ U["braz_por"] = ([
  'Você se torna um Império e ocorre o evento “O Fim do Sengoku Jidai”. Se não restar nenhuma corte além de você, a opção dele dissolve o xogunato.')
 U["russian"] = ([
   'Один двор сохраняется (поддерживаемый вами, иначе Дзимёин) и остаётся в сёгунате.',
-  'Вы становитесь сёгуном. Выбор в событии «Окончание периода Сэнгоку»: «Мы победили!» сохраняет сёгунат с этим двором (обе кнопки затем недоступны); «Даже императорская семья не может оспорить нашу власть.» распускает его и сносит Госё двора.',
+  'Вы становитесь сёгуном. Выбор в событии «Окончание периода Сэнгоку»: «Мы победили!» сохраняет сёгунат с этим двором; «Даже императорская семья не может оспорить нашу власть.» распускает его и сносит Госё двора.',
   'Если сохранить сёгунат без периода Сэнгоку, закон «Взаимодействие с заморскими странами» останется недоступен, а обычный период Сэнгоку может начаться с 1400 года и сразу закончиться.',
  ],
  'В период Намбокутё кнопка сначала завершает его: другой двор теряет императорский статус, происходит событие о его окончании, а оставшийся двор (или ваш) становится Ямато и переносит столицу в Киото с госё. Присоединения ещё нет. Выберите вариант и дайте пройти хотя бы дню — затем последует присоединение.',
@@ -441,6 +441,41 @@ G = {
 }
 for name, item in G.items():
     T[name]["imp"].insert(2, item)
+
+# Button locks and the multiplayer note: (Sengoku item, annex item, note).
+L = {
+  "german": ("Nicht verfügbar, während die Sengoku Jidai läuft oder nachdem sie beendet ist, sowie während eine Annexion aussteht und nach ihrem Abschluss.",
+             "Die Schaltfläche zum Annektieren ist nicht verfügbar, während eine Annexion aussteht und nach ihrem Abschluss.",
+             "Nicht im Mehrspielermodus getestet."),
+  "spanish": ("No disponible mientras la Sengoku Jidai está en curso o después de que termine, ni mientras hay una anexión pendiente o una vez realizada.",
+              "El botón de anexión no está disponible mientras hay una anexión pendiente ni una vez realizada.",
+              "No probado en multijugador."),
+  "french": ("Indisponible pendant l'époque Sengoku et après sa fin, ainsi que lorsqu'une annexion est en attente et une fois celle-ci effectuée.",
+             "Le bouton d'annexion est indisponible lorsqu'une annexion est en attente et une fois celle-ci effectuée.",
+             "Non testé en multijoueur."),
+  "korean": ("전국 시대가 진행 중이거나 끝난 뒤, 그리고 합병 처리 중이거나 합병한 뒤에는 사용할 수 없습니다.",
+             "합병 처리 중이거나 합병한 뒤에는 합병 버튼을 사용할 수 없습니다.",
+             "멀티플레이는 테스트하지 않았습니다."),
+  "polish": ("Niedostępne, gdy okres Sengoku Jidai trwa lub po jego zakończeniu, a także gdy aneksja oczekuje na wykonanie lub została już wykonana.",
+             "Przycisk aneksji jest niedostępny, gdy aneksja oczekuje na wykonanie, i po jej wykonaniu.",
+             "Nie testowano w trybie wieloosobowym."),
+  "braz_por": ("Indisponível enquanto o Sengoku Jidai está em andamento ou depois de terminar, e também enquanto uma anexação está pendente ou depois de concluída.",
+               "O botão de anexação fica indisponível enquanto uma anexação está pendente e depois de concluída.",
+               "Não testado no multijogador."),
+  "russian": ("Недоступно во время и после периода Сэнгоку, а также во время и после присоединения.",
+              "Во время и после присоединения кнопка недоступна.",
+              "В сетевой игре не проверялось."),
+  "turkish": ("Sengoku Dönemi sürerken ve sona erdikten sonra, ayrıca bir ilhak beklerken ve tamamlandıktan sonra kullanılamaz.",
+              "İlhak düğmesi, bir ilhak beklerken ve tamamlandıktan sonra kullanılamaz.",
+              "Çok oyunculu modda test edilmedi."),
+  "simp_chinese": ("战国时代进行期间及结束后，以及吞并处理中和完成后，无法使用。",
+                   "吞并处理中和完成后，无法使用吞并按钮。",
+                   "未在多人游戏中测试。"),
+}
+for name, (sengoku, annex, note) in L.items():
+    T[name]["sengoku"][-1] = sengoku
+    T[name]["both"].append(annex)
+    T[name]["notes"].insert(-2, note)
 
 for name, d in T.items():
     (OUT / f"{name}.bbcode").write_text(build(d), encoding="utf-8")
