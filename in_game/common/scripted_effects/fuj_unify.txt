@@ -183,7 +183,7 @@ fuj_finish_unification = {
 }
 
 # Country scope saved as scope:fuj_actor: annexes every other shogunate member except a court
-# that is being kept (variable fuj_keep_court).
+# that is being kept (see fuj_is_kept_court).
 fuj_annex_members = {
 	scope:fuj_actor = {
 		# A building-based actor becomes a landed country and takes every location where it has buildings.
@@ -254,7 +254,7 @@ fuj_annex_members = {
 			every_international_organization_member = {
 				limit = {
 					NOT = { this = scope:fuj_actor }
-					NOT = { has_variable = fuj_keep_court }
+					NOT = { fuj_is_kept_court = yes }
 				}
 				every_character = {
 					limit = { is_alive = yes }
@@ -275,7 +275,7 @@ fuj_annex_members = {
 			every_international_organization_member = {
 				limit = {
 					NOT = { this = scope:fuj_actor }
-					NOT = { has_variable = fuj_keep_court }
+					NOT = { fuj_is_kept_court = yes }
 				}
 				every_owned_location = {
 					set_variable = fuj_acquired
@@ -289,7 +289,7 @@ fuj_annex_members = {
 		every_international_organization_member = {
 			limit = {
 				NOT = { this = scope:fuj_actor }
-				NOT = { has_variable = fuj_keep_court }
+				NOT = { fuj_is_kept_court = yes }
 			}
 			# Suppresses the per-country annexation event (diplomatic_annex.1).
 			set_variable = no_annex_event_trigger

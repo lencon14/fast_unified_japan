@@ -84,6 +84,8 @@ annex_all_daimyo = {
 					# No error log when there is no imperial court at all.
 					check_range_bounds = no
 					set_variable = fuj_keep_court
+					# The action tooltip does not apply variables; the saved scope covers the preview.
+					save_scope_as = fuj_kept_court
 				}
 			}
 		}
